@@ -48,7 +48,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'developer-tools',
     categoryName: 'Developer Tools',
     seoTitle: 'JSON Formatter & Validator Online – Free JSON Beautifier',
-    metaDescription: 'Format, beautify, validate, and inspect JSON online with instant syntax error detection. Free JSON formatter for developers.',
+    metaDescription:
+      'Format, beautify, validate, and inspect JSON online with instant syntax error detection. Free JSON formatter for developers.',
     primaryKeywords: ['JSON formatter', 'JSON formatter online', 'JSON beautifier'],
     secondaryKeywords: [
       'JSON validator',
@@ -76,27 +77,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Instant Syntax Validation',
-        description: 'Pinpoints parsing errors, line numbers, and character positions immediately as you paste or edit raw JSON.',
+        description:
+          'Pinpoints parsing errors, line numbers, and character positions immediately as you paste or edit raw JSON.',
       },
       {
         title: 'Collapsible Tree & Code Views',
-        description: 'Toggle between clean code indentation and interactive collapsible node trees for inspecting complex, deeply nested objects.',
+        description:
+          'Toggle between clean code indentation and interactive collapsible node trees for inspecting complex, deeply nested objects.',
       },
       {
         title: 'Configurable Indentation',
-        description: 'Choose your preferred indentation standard (2 spaces, 4 spaces, or tabs) to match your team or project coding conventions.',
+        description:
+          'Choose your preferred indentation standard (2 spaces, 4 spaces, or tabs) to match your team or project coding conventions.',
       },
       {
         title: 'One-Click Minification & Beautification',
-        description: 'Switch effortlessly between pretty-printed formatting for reading and compressed single-line minification for production payloads.',
+        description:
+          'Switch effortlessly between pretty-printed formatting for reading and compressed single-line minification for production payloads.',
       },
       {
         title: 'Client-Side Privacy Guarantee',
-        description: 'Zero network payloads: your sensitive configurations, production payloads, and credentials never leave your local device.',
+        description:
+          'Zero network payloads: your sensitive configurations, production payloads, and credentials never leave your local device.',
       },
       {
         title: 'Fast Clipboard & Export Actions',
-        description: 'Quickly copy the cleaned output to your clipboard or download formatted JSON files directly to your machine.',
+        description:
+          'Quickly copy the cleaned output to your clipboard or download formatted JSON files directly to your machine.',
       },
     ],
     howTo: {
@@ -152,7 +159,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'developer-tools',
     categoryName: 'Developer Tools',
     seoTitle: 'UUID Generator Online – Generate Random UUID v4',
-    metaDescription: 'Generate secure random UUID v4 identifiers online in batches of up to 100. Copy the list or download it as a text file.',
+    metaDescription:
+      'Generate secure random UUID v4 identifiers online in batches of up to 100. Copy the list or download it as a text file.',
     primaryKeywords: ['UUID generator', 'UUID generator online', 'UUID v4 generator'],
     secondaryKeywords: [
       'random UUID generator',
@@ -179,23 +187,28 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'RFC 4122 v4 Standard',
-        description: 'Produces fully compliant Version 4 Universally Unique Identifiers with standard hexadecimal formatting.',
+        description:
+          'Produces fully compliant Version 4 Universally Unique Identifiers with standard hexadecimal formatting.',
       },
       {
         title: 'Cryptographic Randomness',
-        description: 'Powered by the browser Web Cryptography API (crypto.getRandomValues) to ensure unguessable, non-deterministic entropy.',
+        description:
+          'Powered by the browser Web Cryptography API (crypto.getRandomValues) to ensure unguessable, non-deterministic entropy.',
       },
       {
         title: 'Bulk Generation',
-        description: 'Generate batches of 1, 5, 10, 50, or 100 UUIDs for database seeding, migrations, and mock data suites.',
+        description:
+          'Generate batches of 1, 5, 10, 50, or 100 UUIDs for database seeding, migrations, and mock data suites.',
       },
       {
         title: 'Uppercase & Lowercase Options',
-        description: 'Toggle between standard lowercase hex notation and uppercase format required by legacy database schemas.',
+        description:
+          'Toggle between standard lowercase hex notation and uppercase format required by legacy database schemas.',
       },
       {
         title: 'Instant Download & Copy',
-        description: 'Copy the entire batch to your clipboard with a single click or export them as a plain text (.txt) file.',
+        description:
+          'Copy the entire batch to your clipboard with a single click or export them as a plain text (.txt) file.',
       },
     ],
     howTo: {
@@ -242,8 +255,13 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'developer-tools',
     categoryName: 'Developer Tools',
     seoTitle: 'Strong Password Generator – Create Secure Random Passwords',
-    metaDescription: 'Generate strong, secure random passwords online with customizable length, character sets, and password strength checking.',
-    primaryKeywords: ['password generator', 'strong password generator', 'random password generator'],
+    metaDescription:
+      'Generate strong, secure random passwords online with customizable length, character sets, and password strength checking.',
+    primaryKeywords: [
+      'password generator',
+      'strong password generator',
+      'random password generator',
+    ],
     secondaryKeywords: [
       'secure password generator',
       'password generator online',
@@ -268,27 +286,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Cryptographic Random Entropy',
-        description: 'Utilizes browser crypto.getRandomValues() to ensure high-entropy, unpredictable character generation.',
+        description:
+          'Utilizes browser crypto.getRandomValues() to ensure high-entropy, unpredictable character generation.',
       },
       {
         title: 'Customizable Length',
-        description: 'Select lengths from 8 up to 32+ characters to satisfy diverse service requirements and security policies.',
+        description:
+          'Select lengths from 8 up to 32+ characters to satisfy diverse service requirements and security policies.',
       },
       {
         title: 'Granular Character Sets',
-        description: 'Independently toggle uppercase letters (A-Z), numbers (0-9), and special punctuation symbols (!@#$%^&*).',
+        description:
+          'Independently toggle uppercase letters (A-Z), numbers (0-9), and special punctuation symbols (!@#$%^&*).',
       },
       {
         title: 'Live Strength Meter',
-        description: 'Instant visual feedback evaluating password complexity based on character variety, length, and pattern distribution.',
+        description:
+          'Instant visual feedback evaluating password complexity based on character variety, length, and pattern distribution.',
       },
       {
         title: 'One-Click Secure Clipboard',
-        description: 'Copy your generated secret to the clipboard instantly with an auto-resetting copy confirmation.',
+        description:
+          'Copy your generated secret to the clipboard instantly with an auto-resetting copy confirmation.',
       },
       {
         title: 'Zero Server Storage',
-        description: 'Completely private client-side execution ensures your generated passwords are never transmitted or logged.',
+        description:
+          'Completely private client-side execution ensures your generated passwords are never transmitted or logged.',
       },
     ],
     howTo: {
@@ -335,7 +359,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'developer-tools',
     categoryName: 'Developer Tools',
     seoTitle: 'JWT Decoder & Inspector Online – Decode JSON Web Tokens',
-    metaDescription: 'Decode and inspect JWT tokens online. View headers, payload claims, expiration status, and token details directly in your browser.',
+    metaDescription:
+      'Decode and inspect JWT tokens online. View headers, payload claims, expiration status, and token details directly in your browser.',
     primaryKeywords: ['JWT decoder', 'JWT decoder online', 'JWT debugger'],
     secondaryKeywords: [
       'decode JWT',
@@ -362,27 +387,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Instant Header & Payload Parsing',
-        description: 'Decodes Base64URL parts into color-coded, cleanly indented JSON representations of headers and payload claims.',
+        description:
+          'Decodes Base64URL parts into color-coded, cleanly indented JSON representations of headers and payload claims.',
       },
       {
         title: 'Automatic Expiration Status',
-        description: 'Reads the standard "exp" timestamp claim and checks it against your local clock to clearly flag valid vs expired tokens.',
+        description:
+          'Reads the standard "exp" timestamp claim and checks it against your local clock to clearly flag valid vs expired tokens.',
       },
       {
         title: 'Claim Inspection',
-        description: 'Easily inspect standard registered claims (iss, sub, aud, iat, exp) alongside custom user metadata and role arrays.',
+        description:
+          'Easily inspect standard registered claims (iss, sub, aud, iat, exp) alongside custom user metadata and role arrays.',
       },
       {
         title: 'Client-Side Privacy Guarantee',
-        description: 'Tokens are processed entirely within browser memory; authentication credentials and session tokens are never transmitted to backend servers.',
+        description:
+          'Tokens are processed entirely within browser memory; authentication credentials and session tokens are never transmitted to backend servers.',
       },
       {
         title: 'Sample Token Loader',
-        description: 'Quickly load an example JWT with a single click to test inspection features and explore token anatomy.',
+        description:
+          'Quickly load an example JWT with a single click to test inspection features and explore token anatomy.',
       },
       {
         title: 'Formatted Clipboard Export',
-        description: 'Copy decoded header or payload JSON blocks individually with convenient copy buttons.',
+        description:
+          'Copy decoded header or payload JSON blocks individually with convenient copy buttons.',
       },
     ],
     howTo: {
@@ -423,13 +454,14 @@ export const toolSeo: Record<string, ToolSeoData> = {
     applicationCategory: 'DeveloperApplication',
   },
 
-  'base64': {
+  base64: {
     slug: 'base64',
     name: 'Base64 Encoder/Decoder',
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'Base64 Encoder & Decoder Online – Encode and Decode Text',
-    metaDescription: 'Encode text to Base64 or decode Base64 strings online instantly. Free Base64 encoder and decoder for developers.',
+    metaDescription:
+      'Encode text to Base64 or decode Base64 strings online instantly. Free Base64 encoder and decoder for developers.',
     primaryKeywords: ['Base64 encoder', 'Base64 decoder', 'Base64 encoder decoder'],
     secondaryKeywords: [
       'Base64 encode online',
@@ -455,23 +487,28 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Bidirectional Conversion',
-        description: 'Seamlessly toggle between encoding plain text to Base64 and decoding Base64 strings back to readable text.',
+        description:
+          'Seamlessly toggle between encoding plain text to Base64 and decoding Base64 strings back to readable text.',
       },
       {
         title: 'Full UTF-8 Character Support',
-        description: 'Accurately handles multi-byte UTF-8 sequences, international alphabets, and emoji characters without corruption.',
+        description:
+          'Accurately handles multi-byte UTF-8 sequences, international alphabets, and emoji characters without corruption.',
       },
       {
         title: 'Real-Time Processing',
-        description: 'Instant conversion displays the translated output dynamically as you type or paste input content.',
+        description:
+          'Instant conversion displays the translated output dynamically as you type or paste input content.',
       },
       {
         title: 'Client-Side Data Privacy',
-        description: 'Encoding and decoding happen entirely in your browser; your text inputs are never sent to external servers.',
+        description:
+          'Encoding and decoding happen entirely in your browser; your text inputs are never sent to external servers.',
       },
       {
         title: 'Quick Actions & Clipboard',
-        description: 'Easily swap input and output directions, clear fields, or copy the computed result with one click.',
+        description:
+          'Easily swap input and output directions, clear fields, or copy the computed result with one click.',
       },
     ],
     howTo: {
@@ -518,7 +555,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'Markdown Editor & Preview Online – Live Markdown Viewer',
-    metaDescription: 'Write Markdown and see the rendered result instantly with a live split-screen Markdown editor and preview.',
+    metaDescription:
+      'Write Markdown and see the rendered result instantly with a live split-screen Markdown editor and preview.',
     primaryKeywords: ['Markdown preview', 'Markdown editor', 'Markdown preview online'],
     secondaryKeywords: [
       'Markdown editor online',
@@ -544,23 +582,28 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Side-by-Side Split View',
-        description: 'Edit raw Markdown on one side and watch the rendered HTML layout update instantaneously on the other.',
+        description:
+          'Edit raw Markdown on one side and watch the rendered HTML layout update instantaneously on the other.',
       },
       {
         title: 'Comprehensive Syntax Support',
-        description: 'Full support for headers (H1-H6), bold and italic styling, blockquotes, ordered/unordered lists, links, and code blocks.',
+        description:
+          'Full support for headers (H1-H6), bold and italic styling, blockquotes, ordered/unordered lists, links, and code blocks.',
       },
       {
         title: 'Sample Document Template',
-        description: 'Pre-loaded template demonstrating common Markdown formatting conventions to jumpstart documentation writing.',
+        description:
+          'Pre-loaded template demonstrating common Markdown formatting conventions to jumpstart documentation writing.',
       },
       {
         title: 'Distraction-Free Typography',
-        description: 'Clean, modern typography optimized for both light and dark themes to maximize readability during long writing sessions.',
+        description:
+          'Clean, modern typography optimized for both light and dark themes to maximize readability during long writing sessions.',
       },
       {
         title: 'One-Click Raw and HTML Export',
-        description: 'Quickly copy your source Markdown or download your document for documentation repositories.',
+        description:
+          'Quickly copy your source Markdown or download your document for documentation repositories.',
       },
     ],
     howTo: {
@@ -607,7 +650,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'Word Counter Online – Count Words, Characters & More',
-    metaDescription: 'Count words, characters, sentences, paragraphs, and lines instantly. Calculate estimated reading and speaking time with this free word counter.',
+    metaDescription:
+      'Count words, characters, sentences, paragraphs, and lines instantly. Calculate estimated reading and speaking time with this free word counter.',
     primaryKeywords: ['word counter', 'word counter online', 'character counter'],
     secondaryKeywords: [
       'sentence counter',
@@ -633,27 +677,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Real-Time Word & Character Count',
-        description: 'Updates instantly with every keystroke, reporting total words and characters with and without whitespace.',
+        description:
+          'Updates instantly with every keystroke, reporting total words and characters with and without whitespace.',
       },
       {
         title: 'Paragraph & Line Analytics',
-        description: 'Counts sentences, paragraphs, and lines to help evaluate document pacing and layout density.',
+        description:
+          'Counts sentences, paragraphs, and lines to help evaluate document pacing and layout density.',
       },
       {
         title: 'Reading & Speaking Time Estimates',
-        description: 'Accurately estimates how long a human audience will take to silently read or audibly listen to your text.',
+        description:
+          'Accurately estimates how long a human audience will take to silently read or audibly listen to your text.',
       },
       {
         title: 'Social Media Length Tracking',
-        description: 'Easily gauge length against standard constraints for Twitter/X posts, meta descriptions, and blog titles.',
+        description:
+          'Easily gauge length against standard constraints for Twitter/X posts, meta descriptions, and blog titles.',
       },
       {
         title: 'Client-Side Privacy',
-        description: 'Your manuscripts, articles, and confidential drafts are never sent to remote servers or stored in databases.',
+        description:
+          'Your manuscripts, articles, and confidential drafts are never sent to remote servers or stored in databases.',
       },
       {
         title: 'One-Click Clear & Copy',
-        description: 'Quickly clear the editor to start fresh or copy your counted text with simple toolbar controls.',
+        description:
+          'Quickly clear the editor to start fresh or copy your counted text with simple toolbar controls.',
       },
     ],
     howTo: {
@@ -700,7 +750,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'Randomizer Wheel – Spin the Wheel Online',
-    metaDescription: 'Create a customizable randomizer wheel and spin it online to pick names, choices, tasks, or winners randomly.',
+    metaDescription:
+      'Create a customizable randomizer wheel and spin it online to pick names, choices, tasks, or winners randomly.',
     primaryKeywords: ['random wheel', 'randomizer wheel', 'spin the wheel'],
     secondaryKeywords: [
       'wheel spinner',
@@ -727,27 +778,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Physics-Based Smooth Spin',
-        description: 'Realistic deceleration physics with randomized rotational velocity ensure every spin feels dynamic and authentic.',
+        description:
+          'Realistic deceleration physics with randomized rotational velocity ensure every spin feels dynamic and authentic.',
       },
       {
         title: 'Cryptographically Fair Selection',
-        description: 'Target angles are calculated using unbiased randomness so every segment has an equal mathematical likelihood of winning.',
+        description:
+          'Target angles are calculated using unbiased randomness so every segment has an equal mathematical likelihood of winning.',
       },
       {
         title: 'Bulk & Quick Entry Editing',
-        description: 'Add entries one-by-one or paste large lists into the bulk editor to populate dozens of names in seconds.',
+        description:
+          'Add entries one-by-one or paste large lists into the bulk editor to populate dozens of names in seconds.',
       },
       {
         title: 'Audio Effects & Confetti Celebrations',
-        description: 'Realistic mechanical tick audio during rotation and triumphant celebration sound effects when a winner is declared.',
+        description:
+          'Realistic mechanical tick audio during rotation and triumphant celebration sound effects when a winner is declared.',
       },
       {
         title: 'Color Palettes & Presets',
-        description: 'Choose between vibrant color themes (Rainbow, Pastel, Neon, Binance) or load ready-made presets like Yes/No and Dice.',
+        description:
+          'Choose between vibrant color themes (Rainbow, Pastel, Neon, Binance) or load ready-made presets like Yes/No and Dice.',
       },
       {
         title: 'Persistent Local Storage',
-        description: 'Your custom lists, themes, and sound preferences save automatically in your browser so you never lose your setup.',
+        description:
+          'Your custom lists, themes, and sound preferences save automatically in your browser so you never lose your setup.',
       },
     ],
     howTo: {
@@ -794,7 +851,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'Case Converter – Convert Text to UPPERCASE, camelCase & More',
-    metaDescription: 'Convert text between uppercase, lowercase, Title Case, camelCase, snake_case, kebab-case, PascalCase, and more.',
+    metaDescription:
+      'Convert text between uppercase, lowercase, Title Case, camelCase, snake_case, kebab-case, PascalCase, and more.',
     primaryKeywords: ['case converter', 'text case converter', 'uppercase lowercase converter'],
     secondaryKeywords: [
       'camelCase converter',
@@ -821,7 +879,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Developer Naming Styles',
-        description: 'Instant conversion to camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, and dot.case.',
+        description:
+          'Instant conversion to camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, and dot.case.',
       },
       {
         title: 'Editorial & Text Styles',
@@ -829,15 +888,18 @@ export const toolSeo: Record<string, ToolSeoData> = {
       },
       {
         title: 'Live Simultaneous Grid',
-        description: 'See every case style rendered simultaneously in real time as you enter or paste text.',
+        description:
+          'See every case style rendered simultaneously in real time as you enter or paste text.',
       },
       {
         title: 'One-Click Individual Copying',
-        description: 'Each converted case format features its own dedicated copy button with instant feedback.',
+        description:
+          'Each converted case format features its own dedicated copy button with instant feedback.',
       },
       {
         title: 'Client-Side Processing',
-        description: 'All string manipulation happens locally in your browser with zero data transmitted over the internet.',
+        description:
+          'All string manipulation happens locally in your browser with zero data transmitted over the internet.',
       },
     ],
     howTo: {
@@ -884,8 +946,13 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'Lorem Ipsum Generator – Free Dummy Text Generator',
-    metaDescription: 'Generate Lorem Ipsum placeholder text by words, sentences, or paragraphs. Copy ready-to-use dummy content with optional HTML tags.',
-    primaryKeywords: ['lorem ipsum generator', 'lorem ipsum generator online', 'dummy text generator'],
+    metaDescription:
+      'Generate Lorem Ipsum placeholder text by words, sentences, or paragraphs. Copy ready-to-use dummy content with optional HTML tags.',
+    primaryKeywords: [
+      'lorem ipsum generator',
+      'lorem ipsum generator online',
+      'dummy text generator',
+    ],
     secondaryKeywords: [
       'placeholder text generator',
       'dummy text',
@@ -911,23 +978,28 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Flexible Output Modes',
-        description: 'Generate placeholder text quantified by exact counts of paragraphs, sentences, or individual words.',
+        description:
+          'Generate placeholder text quantified by exact counts of paragraphs, sentences, or individual words.',
       },
       {
         title: 'HTML Tag Wrapping',
-        description: 'Toggle automatic wrapping of paragraphs with <p> and </p> tags for direct integration into web templates.',
+        description:
+          'Toggle automatic wrapping of paragraphs with <p> and </p> tags for direct integration into web templates.',
       },
       {
         title: 'Classic Opening Phrase',
-        description: 'Choose whether to start your generated text with the traditional "Lorem ipsum dolor sit amet..." opening.',
+        description:
+          'Choose whether to start your generated text with the traditional "Lorem ipsum dolor sit amet..." opening.',
       },
       {
         title: 'Instant Clipboard & TXT Export',
-        description: 'Copy your generated placeholder copy directly to your clipboard or download it as a plain text file.',
+        description:
+          'Copy your generated placeholder copy directly to your clipboard or download it as a plain text file.',
       },
       {
         title: 'Fast Client-Side Generation',
-        description: 'Generates thousands of words instantly in your browser without network latency or server requests.',
+        description:
+          'Generates thousands of words instantly in your browser without network latency or server requests.',
       },
     ],
     howTo: {
@@ -974,7 +1046,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'URL Slug Generator – Create SEO-Friendly URL Slugs',
-    metaDescription: 'Convert titles and phrases into clean, SEO-friendly URL slugs with custom separators, lowercase formatting, and stop-word filtering.',
+    metaDescription:
+      'Convert titles and phrases into clean, SEO-friendly URL slugs with custom separators, lowercase formatting, and stop-word filtering.',
     primaryKeywords: ['slug generator', 'URL slug generator', 'SEO slug generator'],
     secondaryKeywords: [
       'URL slug creator',
@@ -1001,19 +1074,23 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Accent & Diacritic Normalization',
-        description: 'Automatically transliterates accented characters and umlauts (é, à, ü, ñ) into their plain ASCII equivalents.',
+        description:
+          'Automatically transliterates accented characters and umlauts (é, à, ü, ñ) into their plain ASCII equivalents.',
       },
       {
         title: 'Configurable Word Separators',
-        description: 'Choose standard SEO hyphens (-) recommended by Google or underscores (_) for database permalinks.',
+        description:
+          'Choose standard SEO hyphens (-) recommended by Google or underscores (_) for database permalinks.',
       },
       {
         title: 'Stop Word Filtering',
-        description: 'Optionally strip filler words (a, an, the, and, in) to keep URL slugs concise and keyword-dense.',
+        description:
+          'Optionally strip filler words (a, an, the, and, in) to keep URL slugs concise and keyword-dense.',
       },
       {
         title: 'Special Character Sanitization',
-        description: 'Removes brackets, punctuation, currency symbols, and emojis that cause URL encoding issues (%20, %3F).',
+        description:
+          'Removes brackets, punctuation, currency symbols, and emojis that cause URL encoding issues (%20, %3F).',
       },
       {
         title: 'Live Real-Time Generation',
@@ -1021,7 +1098,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
       },
       {
         title: 'One-Click Copy',
-        description: 'Instantly copy the generated slug to your clipboard for your CMS, router, or markdown frontmatter.',
+        description:
+          'Instantly copy the generated slug to your clipboard for your CMS, router, or markdown frontmatter.',
       },
     ],
     howTo: {
@@ -1068,7 +1146,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'text-tools',
     categoryName: 'Text & Content Tools',
     seoTitle: 'HTML Entity Encoder & Decoder – Encode and Decode HTML',
-    metaDescription: 'Encode special characters into HTML entities or decode HTML entities back into readable text with this free online tool.',
+    metaDescription:
+      'Encode special characters into HTML entities or decode HTML entities back into readable text with this free online tool.',
     primaryKeywords: ['HTML entity encoder', 'HTML entity decoder', 'HTML entity encoder decoder'],
     secondaryKeywords: [
       'HTML encode online',
@@ -1095,23 +1174,28 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Bidirectional Encode & Decode',
-        description: 'Instantly convert plain text into entity codes (&lt;) or decode entity strings back into readable symbols.',
+        description:
+          'Instantly convert plain text into entity codes (&lt;) or decode entity strings back into readable symbols.',
       },
       {
         title: 'Named & Numeric Entity Support',
-        description: 'Decodes standard named entities (&amp;, &copy;, &trade;) as well as decimal (&#60;) and hexadecimal (&#x3C;) formats.',
+        description:
+          'Decodes standard named entities (&amp;, &copy;, &trade;) as well as decimal (&#60;) and hexadecimal (&#x3C;) formats.',
       },
       {
         title: 'Common Entity Quick Reference',
-        description: 'Includes a quick lookup table of essential reserved characters, symbols, and currency marks.',
+        description:
+          'Includes a quick lookup table of essential reserved characters, symbols, and currency marks.',
       },
       {
         title: 'Real-Time Dynamic Processing',
-        description: 'Instant conversion updates as you type or paste content without page reloads or delays.',
+        description:
+          'Instant conversion updates as you type or paste content without page reloads or delays.',
       },
       {
         title: 'Client-Side Security',
-        description: 'All string escaping is computed locally in your browser memory; your code snippets are never transmitted to external servers.',
+        description:
+          'All string escaping is computed locally in your browser memory; your code snippets are never transmitted to external servers.',
       },
     ],
     howTo: {
@@ -1158,7 +1242,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'study-tools',
     categoryName: 'Study Tools',
     seoTitle: 'Focus Timer – Free Pomodoro & Study Timer Online',
-    metaDescription: 'Stay focused with a free online Pomodoro study timer featuring tasks, ambient backgrounds, sound alerts, fullscreen mode, and customizable settings.',
+    metaDescription:
+      'Stay focused with a free online Pomodoro study timer featuring tasks, ambient backgrounds, sound alerts, fullscreen mode, and customizable settings.',
     primaryKeywords: ['focus timer', 'Pomodoro timer', 'study timer'],
     secondaryKeywords: [
       'Pomodoro timer online',
@@ -1185,27 +1270,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Pomodoro Interval Presets',
-        description: 'Instantly toggle between Pomodoro (25m), Short Break (5m), and Long Break (15m) or set custom minute durations.',
+        description:
+          'Instantly toggle between Pomodoro (25m), Short Break (5m), and Long Break (15m) or set custom minute durations.',
       },
       {
         title: 'Aesthetic HD Wallpaper Library',
-        description: 'Select from curated lo-fi study scenes, nature landscapes, cosmic views, or paste your own custom background image URL.',
+        description:
+          'Select from curated lo-fi study scenes, nature landscapes, cosmic views, or paste your own custom background image URL.',
       },
       {
         title: 'Audio Chimes & Volume Controls',
-        description: 'Web Audio API synthesized bell and chime alerts signal when a focus interval or break ends, with volume and mute toggles.',
+        description:
+          'Web Audio API synthesized bell and chime alerts signal when a focus interval or break ends, with volume and mute toggles.',
       },
       {
         title: 'Integrated Task Checklist',
-        description: 'Track your study goals with a lightweight to-do list that lets you check off completed milestones as you work.',
+        description:
+          'Track your study goals with a lightweight to-do list that lets you check off completed milestones as you work.',
       },
       {
         title: 'Distraction-Free Fullscreen Mode',
-        description: 'Hide browser toolbars and OS notifications with one-click fullscreen mode for immersive study sessions.',
+        description:
+          'Hide browser toolbars and OS notifications with one-click fullscreen mode for immersive study sessions.',
       },
       {
         title: 'Automatic Session Persistence',
-        description: 'Your wallpaper preferences, custom timer durations, volume choices, and task lists are preserved automatically in localStorage.',
+        description:
+          'Your wallpaper preferences, custom timer durations, volume choices, and task lists are preserved automatically in localStorage.',
       },
     ],
     howTo: {
@@ -1256,7 +1347,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'crypto-tools',
     categoryName: 'Crypto Tools',
     seoTitle: 'Binance Word of the Day Answers Today (WOTD)',
-    metaDescription: 'Find Binance Word of the Day answers today, weekly Binance WOTD words, and puzzle candidates by letter count with our interactive Binance WODL helper.',
+    metaDescription:
+      'Find Binance Word of the Day answers today, weekly Binance WOTD words, and puzzle candidates by letter count with our interactive Binance WODL helper.',
     primaryKeywords: [
       'Binance Word of the Day',
       'Binance WOTD Answers',
@@ -1280,6 +1372,7 @@ export const toolSeo: Record<string, ToolSeoData> = {
       'Binance WODL helper',
       'Binance WOTD',
       'Binance Word of the Day answers',
+      'Binance WODL Hong Kong Stocks on Binance',
     ],
     h1: 'Binance Word of the Day Answers Today (WOTD)',
     intro:
@@ -1296,27 +1389,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Wordlists Grouped by Letter Count',
-        description: 'Browse curated candidate words organized neatly into 3-letter, 4-letter, 5-letter, 6-letter, 7-letter, and 8-letter lists.',
+        description:
+          'Browse curated candidate words organized neatly into 3-letter, 4-letter, 5-letter, 6-letter, 7-letter, and 8-letter lists.',
       },
       {
         title: 'Weekly Dated Themes',
-        description: 'Explore words categorized by specific weekly campaign themes, complete with historical archives and custom word management.',
+        description:
+          'Explore words categorized by specific weekly campaign themes, complete with historical archives and custom word management.',
       },
       {
         title: 'Interactive Clue Solver',
-        description: 'Input Green (exact), Yellow (present), and Gray (excluded) letter clues to filter remaining valid word possibilities live.',
+        description:
+          'Input Green (exact), Yellow (present), and Gray (excluded) letter clues to filter remaining valid word possibilities live.',
       },
       {
         title: 'Instant One-Click Copy',
-        description: 'Click any suggested candidate word to immediately copy it to your clipboard for fast entry into the Binance app.',
+        description:
+          'Click any suggested candidate word to immediately copy it to your clipboard for fast entry into the Binance app.',
       },
       {
         title: 'Custom Theme & Word Submissions',
-        description: 'Add new weekly themes or contribute words locally to keep your personal solver up to date with new campaign drops.',
+        description:
+          'Add new weekly themes or contribute words locally to keep your personal solver up to date with new campaign drops.',
       },
       {
         title: 'Zero Data Collection',
-        description: 'All solver calculations and custom wordlists are stored locally in your browser with complete privacy.',
+        description:
+          'All solver calculations and custom wordlists are stored locally in your browser with complete privacy.',
       },
     ],
     howTo: {
@@ -1349,7 +1448,7 @@ export const toolSeo: Record<string, ToolSeoData> = {
       {
         question: 'Where can I find Binance Word of the Day answers today?',
         answer:
-          'Choose the current weekly theme to review the available wordlist, then use the clue solver with the Green, Yellow, and Gray feedback from your game. The remaining candidates can help you identify today\'s Binance WOTD answer without guessing blindly.',
+          "Choose the current weekly theme to review the available wordlist, then use the clue solver with the Green, Yellow, and Gray feedback from your game. The remaining candidates can help you identify today's Binance WOTD answer without guessing blindly.",
       },
       {
         question: 'Are Binance WOTD answers the same as Binance WODL answers?',
@@ -1377,7 +1476,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'color-tools',
     categoryName: 'Color Tools',
     seoTitle: 'Gradient Color Picker & CSS Gradient Generator',
-    metaDescription: 'Choose two colors, preview linear or radial gradients, adjust the angle, and copy ready-to-use CSS with this gradient color picker.',
+    metaDescription:
+      'Choose two colors, preview linear or radial gradients, adjust the angle, and copy ready-to-use CSS with this gradient color picker.',
     primaryKeywords: ['gradient color picker', 'CSS gradient generator', 'color picker online'],
     secondaryKeywords: [
       'HEX color picker',
@@ -1406,7 +1506,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Native Color Controls & HEX Inputs',
-        description: 'Choose colors visually or edit the HEX values for each of the two gradient stops.',
+        description:
+          'Choose colors visually or edit the HEX values for each of the two gradient stops.',
       },
       {
         title: 'Two-Color Gradient Stops',
@@ -1414,19 +1515,23 @@ export const toolSeo: Record<string, ToolSeoData> = {
       },
       {
         title: 'Linear & Radial Gradient Modes',
-        description: 'Build two-color linear gradients with custom degree angles or radial gradients with central focal points.',
+        description:
+          'Build two-color linear gradients with custom degree angles or radial gradients with central focal points.',
       },
       {
         title: 'Real-Time Visual Canvas Preview',
-        description: 'Inspect your gradient blends live on a full-width background preview card as you adjust stops and angles.',
+        description:
+          'Inspect your gradient blends live on a full-width background preview card as you adjust stops and angles.',
       },
       {
         title: 'One-Click CSS Rule Export',
-        description: 'Copy standard CSS background rules directly to your clipboard for instant integration into your web stylesheets.',
+        description:
+          'Copy standard CSS background rules directly to your clipboard for instant integration into your web stylesheets.',
       },
       {
         title: 'Client-Side Privacy & Speed',
-        description: 'Fast, responsive color rendering executed entirely in your local browser without external network requests.',
+        description:
+          'Fast, responsive color rendering executed entirely in your local browser without external network requests.',
       },
     ],
     howTo: {
@@ -1473,7 +1578,8 @@ export const toolSeo: Record<string, ToolSeoData> = {
     category: 'image-tools',
     categoryName: 'Image Tools',
     seoTitle: 'QR Code Generator – Create Free PNG & SVG QR Codes',
-    metaDescription: 'Create a QR code from text or a URL in your browser. Download it as a crisp vector SVG or a 150–500 px PNG.',
+    metaDescription:
+      'Create a QR code from text or a URL in your browser. Download it as a crisp vector SVG or a 150–500 px PNG.',
     primaryKeywords: ['QR code generator', 'QR code generator online', 'free QR code generator'],
     secondaryKeywords: [
       'QR code maker',
@@ -1501,27 +1607,33 @@ export const toolSeo: Record<string, ToolSeoData> = {
     features: [
       {
         title: 'Multi-Format Input Support',
-        description: 'Encode website URLs, plain text, or standard URI strings such as mailto and tel links.',
+        description:
+          'Encode website URLs, plain text, or standard URI strings such as mailto and tel links.',
       },
       {
         title: 'High-Resolution Vector SVG & PNG',
-        description: 'Download infinitely scalable vector SVG files for print shop publishing or crisp PNG images for digital screens.',
+        description:
+          'Download infinitely scalable vector SVG files for print shop publishing or crisp PNG images for digital screens.',
       },
       {
         title: 'Custom Dimension Controls',
-        description: 'Choose a 150, 300, or 500 pixel PNG, or use SVG when you need resolution-independent output.',
+        description:
+          'Choose a 150, 300, or 500 pixel PNG, or use SVG when you need resolution-independent output.',
       },
       {
         title: 'Built-in Error Correction',
-        description: 'Employs standard Reed-Solomon error recovery so your codes scan reliably even with light scuffs or imperfections.',
+        description:
+          'Employs standard Reed-Solomon error recovery so your codes scan reliably even with light scuffs or imperfections.',
       },
       {
         title: 'Total Client-Side Privacy',
-        description: 'Codes are rendered locally in your browser memory; your private links, passwords, and data are never sent to remote servers.',
+        description:
+          'Codes are rendered locally in your browser memory; your private links, passwords, and data are never sent to remote servers.',
       },
       {
         title: 'No Expiration & No Watermarks',
-        description: 'Generates direct static QR codes that never expire, require no subscription, and include zero third-party watermarks.',
+        description:
+          'Generates direct static QR codes that never expire, require no subscription, and include zero third-party watermarks.',
       },
     ],
     howTo: {
