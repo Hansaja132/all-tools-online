@@ -59,6 +59,7 @@ export default function RootLayout({
     <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
         <meta name="google-adsense-account" content={siteConfig.seo.googleAdsenseAccount} />
+        <meta name="monetag" content="ac9fe7f1b5646fff772312d0c921dd49" />
         <link rel="icon" href="/favicon.png" sizes="any" />
         <link rel="apple-touch-icon" href="/favicon.png" />
         <script

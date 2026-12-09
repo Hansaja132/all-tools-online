@@ -22,6 +22,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { useFavoritesStore } from '../../lib/store/favorites-store';
+import { AdsterraResponsiveBanner } from '../../components/ads';
 
 interface CategoryViewProps {
   category: {
@@ -327,6 +328,9 @@ export function CategoryView({ category, categoryTools, breadcrumbJsonLd }: Cate
           </div>
         )}
 
+        {/* Post-Grid Responsive Ad */}
+        <AdsterraResponsiveBanner placement="categoryAfterGrid" className="mt-12 mb-0" />
+
         {/* Informational SEO Guide */}
         <section className="mt-16 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/50">
           <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
@@ -443,6 +447,9 @@ export function CategoryView({ category, categoryTools, breadcrumbJsonLd }: Cate
           );
         })}
       </div>
+
+      {/* Post-Grid Responsive Ad */}
+      <AdsterraResponsiveBanner placement="categoryAfterGrid" className="mt-12 mb-0" />
     </div>
   );
 }
