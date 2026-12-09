@@ -6,6 +6,7 @@ import { siteConfig } from '@tools-website/config';
 import { Card, Button, SearchInput } from '@tools-website/ui';
 import { useSearchStore } from '../lib/store/search-store';
 import { useFavoritesStore } from '../lib/store/favorites-store';
+import { AdsterraResponsiveBanner, AdsterraNative } from '../components/ads';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -203,6 +204,9 @@ export default function HomePage() {
           )}
         </div>
 
+        {/* Post-Grid Responsive Ad */}
+        <AdsterraResponsiveBanner placement="homeAfterGrid" className="mt-16 mb-0" />
+
         {/* FAQs Accordion */}
         <div className="mx-auto mt-32 max-w-3xl border-t border-zinc-200 pt-16 dark:border-zinc-800">
           <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white text-center">
@@ -258,6 +262,9 @@ export default function HomePage() {
             Read <a href="/about" className="font-semibold text-violet-600 hover:underline dark:text-violet-400">how MultiTools is maintained</a> or <a href="/contact" className="font-semibold text-violet-600 hover:underline dark:text-violet-400">report a problem</a>.
           </p>
         </section>
+
+        {/* Pre-CTA Native Ad */}
+        <AdsterraNative placement="homeBeforeCta" className="mt-16 mb-0" />
 
         <div className="relative mt-24 overflow-hidden rounded-3xl bg-zinc-900 px-6 py-16 shadow-xl dark:bg-zinc-950 sm:px-12 sm:py-20">
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.violet.800),theme(colors.zinc.900))] opacity-40" />

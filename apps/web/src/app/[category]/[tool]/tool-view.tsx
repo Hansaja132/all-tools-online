@@ -4,6 +4,11 @@ import * as React from 'react';
 import { Breadcrumb, Card } from '@tools-website/ui';
 import { CheckCircle2, ChevronDown, ChevronUp, Sparkles, ArrowRight } from 'lucide-react';
 import type { ToolSeoData } from '../../../lib/seo/tool-seo';
+import {
+  AdsterraResponsiveBanner,
+  AdsterraRectangle,
+  AdsterraNative,
+} from '../../../components/ads';
 
 interface ToolViewProps {
   category: {
@@ -76,6 +81,9 @@ export function ToolView({
           {seoData.intro}
         </p>
       </header>
+
+      {/* Top Responsive Ad Banner (outside tool workspace) */}
+      <AdsterraResponsiveBanner placement="toolTopBanner" className="mt-8 mb-0" />
 
       {/* Interactive Tool Container */}
       <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
@@ -157,6 +165,9 @@ export function ToolView({
         </div>
       </section>
 
+      {/* Mid-Content 300x250 Ad */}
+      <AdsterraRectangle placement="toolMidRectangle" className="mt-12 mb-0" />
+
       {/* Frequently Asked Questions */}
       <section className="mt-16" aria-labelledby="faqs-heading">
         <div className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/50">
@@ -198,6 +209,9 @@ export function ToolView({
           </div>
         </div>
       </section>
+
+      {/* Bottom Native Ad */}
+      <AdsterraNative placement="toolBottomNative" className="mt-12 mb-0" />
 
       {/* Related Tools Internal Linking */}
       {relatedTools.length > 0 && (
