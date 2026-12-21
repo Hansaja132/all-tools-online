@@ -1372,7 +1372,7 @@ export const toolSeo: Record<string, ToolSeoData> = {
       'Binance WODL helper',
       'Binance WOTD',
       'Binance Word of the Day answers',
-      'Binance WODL Quantum Security',
+      'Binance WODL Multi-Asset Diversification',
     ],
     h1: 'Binance Word of the Day Answers Today (WOTD)',
     intro:
