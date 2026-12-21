@@ -4,15 +4,15 @@ import { CandidateWord, WodlTheme } from './types';
 export const PRE_SEEDED_THEMES: WodlTheme[] = [
   {
     id: 'theme-current',
-    theme: 'Quantum Security',
-    weekRange: 'Dec 14, 2026 - Dec 20, 2026',
+    theme: 'Multi-Asset Diversification',
+    weekRange: 'Dec 21, 2026 - Dec 27, 2026',
     categoryTag: 'Security',
     words: {
       3: ['ETF', 'BUY'],
-      4: ['HASH', 'NIST'],
-      5: ['CURVE', 'AUDIT'],
-      6: ['VERIFY', 'CRYPTO', 'WALLET', 'CIPHER'],
-      7: ['ENCRYPT', 'QUANTUM', 'BITCOIN', 'UPGRADE'],
+      4: ['FUND', 'RISK', 'GOLD', 'CASH', 'BOND'],
+      5: ['ASSET', 'INDEX', 'YIELD', 'STOCK', 'SHARE', 'HEDGE'],
+      6: ['WALLET', 'EQUITY', 'MARKET', 'RETURN'],
+      7: ['CAPITAL'],
       8: ['ELLIPTIC', 'PROTOCOL'],
     },
   },
