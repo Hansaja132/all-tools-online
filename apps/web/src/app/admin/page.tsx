@@ -5,12 +5,53 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, Button, Sidebar, LoadingSpinner } from '@tools-website/ui';
 import { useAuthStore } from '../../lib/store/auth-store';
 import { axiosClient } from '../../lib/api/axios-client';
+import { getErrorMessage, logClientError } from '../../lib/errors/messages';
+import { ErrorState } from '../../components/error-state';
 import { Users, FileCode, Eye, ShieldAlert, BarChart3, Settings } from 'lucide-react';
 
 export default function AdminPage() {
   const { user, isAuthenticated } = useAuthStore();
+  const canAccess = Boolean(isAuthenticated && user?.role === 'ADMIN');
 
-  if (!isAuthenticated || user?.role !== 'ADMIN') {
+  // Fetch admin statistics from express backend API
+  const {
+    data: stats,
+    isLoading: statsLoading,
+    isError: statsError,
+    error: statsFailure,
+    refetch: refetchStats,
+  } = useQuery(
+    ['adminStats'],
+    async () => {
+      const res = await axiosClient.get('/admin/stats');
+      return res.data;
+    },
+    {
+      enabled: canAccess,
+      onError: (err) => logClientError('Admin stats load failed', err),
+    },
+  );
+
+  // Fetch registered users list from express backend API
+  const {
+    data: users,
+    isLoading: usersLoading,
+    isError: usersError,
+    error: usersFailure,
+    refetch: refetchUsers,
+  } = useQuery(
+    ['adminUsers'],
+    async () => {
+      const res = await axiosClient.get('/admin/users');
+      return res.data;
+    },
+    {
+      enabled: canAccess,
+      onError: (err) => logClientError('Admin users load failed', err),
+    },
+  );
+
+  if (!canAccess) {
     return (
       <div className="mx-auto max-w-md py-16 text-center">
         <h2 className="text-xl font-bold">Access Denied</h2>
@@ -21,18 +62,6 @@ export default function AdminPage() {
       </div>
     );
   }
-
-  // Fetch admin statistics from express backend API
-  const { data: stats, isLoading: statsLoading } = useQuery(['adminStats'], async () => {
-    const res = await axiosClient.get('/admin/stats');
-    return res.data;
-  });
-
-  // Fetch registered users list from express backend API
-  const { data: users, isLoading: usersLoading } = useQuery(['adminUsers'], async () => {
-    const res = await axiosClient.get('/admin/users');
-    return res.data;
-  });
 
   const sidebarItems = [
     { label: 'Overview', href: '/admin', icon: <BarChart3 className="h-5 w-5" />, active: true },
@@ -63,6 +92,21 @@ export default function AdminPage() {
             Return to Site
           </Button>
         </div>
+
+        {(statsError || usersError) && (
+          <ErrorState
+            className="mb-8"
+            title="Something Went Wrong"
+            message={getErrorMessage(
+              statsFailure || usersFailure,
+              "We couldn't load the dashboard data. Please try again.",
+            )}
+            onRetry={() => {
+              if (statsError) void refetchStats();
+              if (usersError) void refetchUsers();
+            }}
+          />
+        )}
 
         {/* Stats Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">

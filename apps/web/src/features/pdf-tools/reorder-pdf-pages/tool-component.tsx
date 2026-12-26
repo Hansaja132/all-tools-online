@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -46,8 +48,7 @@ export const ReorderPdfPagesTool: React.FC = () => {
       setPages(items);
       setInitialPages(items);
     } catch (err: any) {
-      console.error('Error loading PDF for reordering:', err);
-      setError('Could not load PDF document.');
+      setError(reportPdfError('Error loading PDF for reordering', err, 'Could not load PDF document.'));
       setFile(null);
     } finally {
       setLoading(false);
@@ -99,8 +100,7 @@ export const ReorderPdfPagesTool: React.FC = () => {
 
       setPdfBytes(savedBytes);
     } catch (err: any) {
-      console.error('Reorder error:', err);
-      setError(err?.message || 'Failed to reorder PDF pages.');
+      setError(reportPdfError('Reorder error', err, 'Failed to reorder PDF pages.'));
     } finally {
       setLoading(false);
     }

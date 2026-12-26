@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -125,8 +127,7 @@ export const PngToPdfTool: React.FC = () => {
 
       setPdfBytes(bytes);
     } catch (err: any) {
-      console.error('PNG to PDF conversion error:', err);
-      setError(err?.message || 'Failed to convert PNG images to PDF.');
+      setError(reportPdfError('PNG to PDF conversion error', err, 'Failed to convert PNG images to PDF.'));
     } finally {
       setLoading(false);
     }

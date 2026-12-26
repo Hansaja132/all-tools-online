@@ -2,6 +2,7 @@ import { Router, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { requireAuth, AuthenticatedRequest } from '../middleware/auth.middleware';
 import { prisma } from '../database/prisma';
+import { handleRouteError } from '../middleware/error.middleware';
 
 const router = Router();
 
@@ -16,8 +17,8 @@ router.get('/profile', requireAuth, async (req: AuthenticatedRequest, res: Respo
     }
     const { password: _, ...userWithoutPassword } = user;
     res.json(userWithoutPassword);
-  } catch (error: any) {
-    res.status(500).json({ message: error.message || 'Internal Server Error' });
+  } catch (error) {
+    return handleRouteError(req, res, error);
   }
 });
 
@@ -34,8 +35,8 @@ router.patch('/profile', requireAuth, async (req: AuthenticatedRequest, res: Res
     });
     const { password: _, ...userWithoutPassword } = updated;
     res.json(userWithoutPassword);
-  } catch (error: any) {
-    res.status(500).json({ message: error.message || 'Internal Server Error' });
+  } catch (error) {
+    return handleRouteError(req, res, error);
   }
 });
 
@@ -64,8 +65,8 @@ router.post('/change-password', requireAuth, async (req: AuthenticatedRequest, r
     });
 
     res.json({ message: 'Password updated successfully' });
-  } catch (error: any) {
-    res.status(500).json({ message: error.message || 'Internal Server Error' });
+  } catch (error) {
+    return handleRouteError(req, res, error);
   }
 });
 

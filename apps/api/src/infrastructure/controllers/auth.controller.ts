@@ -4,6 +4,7 @@ import { prisma } from '../database/prisma';
 import { TokenService } from '../services/token.service';
 import { EmailService } from '../services/email.service';
 import { RegisterSchema, LoginSchema, ForgotPasswordSchema, ResetPasswordSchema, VerifyEmailSchema, UserDTO } from '@tools-website/shared-types';
+import { handleRouteError } from '../middleware/error.middleware';
 
 function mapToUserDTO(user: any): UserDTO {
   return {
@@ -74,8 +75,8 @@ export class AuthController {
         accessToken,
         refreshToken,
       });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Internal Server Error' });
+    } catch (error) {
+      return handleRouteError(req, res, error);
     }
   }
 
@@ -116,8 +117,8 @@ export class AuthController {
         accessToken,
         refreshToken,
       });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Internal Server Error' });
+    } catch (error) {
+      return handleRouteError(req, res, error);
     }
   }
 
@@ -149,8 +150,8 @@ export class AuthController {
       res.json({
         accessToken,
       });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Internal Server Error' });
+    } catch (error) {
+      return handleRouteError(req, res, error);
     }
   }
 
@@ -161,8 +162,8 @@ export class AuthController {
         await prisma.session.deleteMany({ where: { token: refreshToken } });
       }
       res.json({ message: 'Logged out successfully' });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Internal Server Error' });
+    } catch (error) {
+      return handleRouteError(req, res, error);
     }
   }
 
@@ -188,8 +189,8 @@ export class AuthController {
       await prisma.emailVerificationToken.delete({ where: { token } });
 
       res.json({ message: 'Email verified successfully' });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Internal Server Error' });
+    } catch (error) {
+      return handleRouteError(req, res, error);
     }
   }
 
@@ -220,8 +221,8 @@ export class AuthController {
       await EmailService.sendPasswordResetEmail(email, resetToken);
 
       res.json({ message: 'If email exists, a password reset link has been sent' });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Internal Server Error' });
+    } catch (error) {
+      return handleRouteError(req, res, error);
     }
   }
 
@@ -248,8 +249,8 @@ export class AuthController {
       await prisma.passwordResetToken.delete({ where: { token } });
 
       res.json({ message: 'Password reset successfully' });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Internal Server Error' });
+    } catch (error) {
+      return handleRouteError(req, res, error);
     }
   }
 }

@@ -10,6 +10,7 @@ import {
   PdfDownload,
   PdfToolLayout,
 } from '../components';
+import { reportPdfError } from '../utils/error-handling';
 import { downloadBytes, formatBytes } from '../utils/pdfjs-init';
 
 export const UnlockPdfTool: React.FC = () => {
@@ -59,15 +60,11 @@ export const UnlockPdfTool: React.FC = () => {
 
       setUnlockedBytes(cleanBytes);
     } catch (err: any) {
-      console.error('Unlock error:', err);
       const msg = err?.message?.toLowerCase() || '';
-      if (msg.includes('password') || msg.includes('incorrect') || msg.includes('decrypt')) {
-        setError('Incorrect password. Please verify the credentials and try again.');
-      } else {
-        setError(
-          'Failed to decrypt PDF. Please ensure you entered the correct password for this document.'
-        );
-      }
+      const friendlyMessage = msg.includes('password') || msg.includes('incorrect') || msg.includes('decrypt')
+        ? 'Incorrect password. Please verify the credentials and try again.'
+        : 'Something went wrong while unlocking your PDF. Please check the password and try again.';
+      setError(reportPdfError('Unlock error', err, friendlyMessage));
     } finally {
       setLoading(false);
     }

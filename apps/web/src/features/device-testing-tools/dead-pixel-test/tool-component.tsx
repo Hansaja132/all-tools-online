@@ -1,4 +1,5 @@
 'use client';
+import { logger } from '@tools-website/utils';
 
 import * as React from 'react';
 import { Button } from '@tools-website/ui';
@@ -69,7 +70,7 @@ export const DeadPixelTest: React.FC = () => {
 
   const exitFullscreen = async () => {
     if (document.fullscreenElement) {
-      await document.exitFullscreen().catch(() => {});
+      await document.exitFullscreen().catch((err) => logger.debug('Fullscreen exit unavailable', err));
     }
   };
 

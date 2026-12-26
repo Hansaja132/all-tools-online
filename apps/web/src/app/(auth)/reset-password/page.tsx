@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ResetPasswordSchema, ResetPasswordInput } from '@tools-website/shared-types';
 import { Button, Input, Card } from '@tools-website/ui';
 import { axiosClient } from '../../../lib/api/axios-client';
+import { getErrorMessage, logClientError } from '../../../lib/errors/messages';
 
 function ResetPasswordContent() {
   const searchParams = useSearchParams();
@@ -40,8 +41,13 @@ function ResetPasswordContent() {
     try {
       await axiosClient.post('/auth/reset-password', data);
       setSuccess(true);
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Password reset failed. Try requesting a new link.');
+    } catch (err) {
+      logClientError('Password reset failed', err);
+      setError(getErrorMessage(
+        err,
+        "We couldn't reset your password right now. Please request a new reset link and try again.",
+        true,
+      ));
     } finally {
       setLoading(false);
     }

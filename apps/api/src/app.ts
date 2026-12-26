@@ -4,6 +4,7 @@ import { logger } from '@tools-website/utils';
 import authRoutes from './infrastructure/routes/auth.routes';
 import userRoutes from './infrastructure/routes/user.routes';
 import adminRoutes from './infrastructure/routes/admin.routes';
+import { globalErrorHandler, notFoundHandler } from './infrastructure/middleware/error.middleware';
 
 const app = express();
 
@@ -31,14 +32,9 @@ app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
 // 404 handler
-app.use((_req, res) => {
-  res.status(404).json({ message: 'Resource not found' });
-});
+app.use(notFoundHandler);
 
 // Error handling middleware
-app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-  logger.error('Unhandled internal server error', err);
-  res.status(500).json({ message: 'Something went wrong' });
-});
+app.use(globalErrorHandler);
 
 export default app;

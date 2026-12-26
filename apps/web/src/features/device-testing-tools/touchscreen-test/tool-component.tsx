@@ -1,4 +1,5 @@
 'use client';
+import { logger } from '@tools-website/utils';
 
 import * as React from 'react';
 import { Button } from '@tools-website/ui';
@@ -139,9 +140,9 @@ export const TouchscreenTest: React.FC = () => {
 
   const toggleFullscreen = async () => {
     if (!document.fullscreenElement && stageRef.current?.requestFullscreen) {
-      await stageRef.current.requestFullscreen().catch(() => {});
+      await stageRef.current.requestFullscreen().catch((err) => logger.debug('Fullscreen request unavailable', err));
     } else if (document.fullscreenElement) {
-      await document.exitFullscreen().catch(() => {});
+      await document.exitFullscreen().catch((err) => logger.debug('Fullscreen exit unavailable', err));
     }
   };
 

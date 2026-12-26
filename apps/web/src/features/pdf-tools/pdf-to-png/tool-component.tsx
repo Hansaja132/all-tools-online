@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import JSZip from 'jszip';
 import { Button } from '@tools-website/ui';
@@ -47,8 +49,7 @@ export const PdfToPngTool: React.FC = () => {
       }
       setPages(items);
     } catch (err: any) {
-      console.error('Error loading PDF for PNG conversion:', err);
-      setError('Could not read PDF. The document may be corrupted or encrypted.');
+      setError(reportPdfError('Error loading PDF for PNG conversion', err, 'Could not read PDF. The document may be corrupted or encrypted.'));
       setFile(null);
     } finally {
       setLoading(false);
@@ -102,8 +103,7 @@ export const PdfToPngTool: React.FC = () => {
         }, 'image/png');
       }
     } catch (err: any) {
-      console.error('Single page export error:', err);
-      setError(err?.message || 'Failed to export page as PNG.');
+      setError(reportPdfError('Single page export error', err, 'Failed to export page as PNG.'));
       setLoading(false);
     }
   };
@@ -160,8 +160,7 @@ export const PdfToPngTool: React.FC = () => {
 
       setZipBlob(generatedZip);
     } catch (err: any) {
-      console.error('Conversion error:', err);
-      setError(err?.message || 'Failed to convert PDF pages to PNG.');
+      setError(reportPdfError('Conversion error', err, 'Failed to convert PDF pages to PNG.'));
     } finally {
       setLoading(false);
     }

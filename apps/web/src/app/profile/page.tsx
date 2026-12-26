@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Button, Input, Card } from '@tools-website/ui';
 import { useAuthStore } from '../../lib/store/auth-store';
 import { axiosClient } from '../../lib/api/axios-client';
+import { getErrorMessage, logClientError } from '../../lib/errors/messages';
 
 export default function ProfilePage() {
   const { user, isAuthenticated, setAuth } = useAuthStore();
@@ -47,8 +48,16 @@ export default function ProfilePage() {
       const token = localStorage.getItem('access_token') || '';
       setAuth(response.data, token);
       setMessage({ type: 'success', text: 'Profile details updated successfully!' });
-    } catch (err: any) {
-      setMessage({ type: 'error', text: err.response?.data?.message || 'Failed to update profile.' });
+    } catch (err) {
+      logClientError('Profile update failed', err);
+      setMessage({
+        type: 'error',
+        text: getErrorMessage(
+          err,
+          "We couldn't save your profile. Your changes are still here, so please try again.",
+          true,
+        ),
+      });
     } finally {
       setLoadingProfile(false);
     }
@@ -66,8 +75,16 @@ export default function ProfilePage() {
       setPasswordCurrent('');
       setPasswordNew('');
       setMessage({ type: 'success', text: 'Password changed successfully!' });
-    } catch (err: any) {
-      setMessage({ type: 'error', text: err.response?.data?.message || 'Failed to change password.' });
+    } catch (err) {
+      logClientError('Password change failed', err);
+      setMessage({
+        type: 'error',
+        text: getErrorMessage(
+          err,
+          "We couldn't change your password. Please check your current password and try again.",
+          true,
+        ),
+      });
     } finally {
       setLoadingPassword(false);
     }

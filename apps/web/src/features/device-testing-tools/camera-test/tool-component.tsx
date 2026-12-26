@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { Button } from '@tools-website/ui';
 import { Camera, VideoOff, Download, FlipHorizontal, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { logClientError } from '../../../lib/errors/messages';
 
 interface VideoDevice {
   deviceId: string;
@@ -113,8 +114,8 @@ export const CameraTest: React.FC = () => {
       setIsActive(true);
       await loadDevices();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Unable to access camera.';
-      setError(`Camera access failed: ${message}. Please check browser permissions or ensure no other app is locking the webcam.`);
+      logClientError('Camera access failed', err);
+      setError("We couldn't access your camera. Please allow camera access in your browser and make sure no other app is using it.");
     }
   };
 

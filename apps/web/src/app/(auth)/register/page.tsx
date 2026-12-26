@@ -7,6 +7,7 @@ import { RegisterSchema, RegisterInput, AuthResponse } from '@tools-website/shar
 import { Button, Input, Card } from '@tools-website/ui';
 import { useAuthStore } from '../../../lib/store/auth-store';
 import { axiosClient } from '../../../lib/api/axios-client';
+import { getErrorMessage, logClientError } from '../../../lib/errors/messages';
 
 export default function RegisterPage() {
   const { setAuth } = useAuthStore();
@@ -29,8 +30,13 @@ export default function RegisterPage() {
       const { user, accessToken, refreshToken } = response.data;
       setAuth(user, accessToken, refreshToken);
       window.location.href = '/profile';
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Registration failed. Try again.');
+    } catch (err) {
+      logClientError('Registration failed', err);
+      setError(getErrorMessage(
+        err,
+        "We couldn't create your account right now. Please try again.",
+        true,
+      ));
     } finally {
       setLoading(false);
     }

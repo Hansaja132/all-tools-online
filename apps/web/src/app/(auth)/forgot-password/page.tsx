@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ForgotPasswordSchema, ForgotPasswordInput } from '@tools-website/shared-types';
 import { Button, Input, Card } from '@tools-website/ui';
 import { axiosClient } from '../../../lib/api/axios-client';
+import { getErrorMessage, logClientError } from '../../../lib/errors/messages';
 
 export default function ForgotPasswordPage() {
   const [success, setSuccess] = React.useState(false);
@@ -26,8 +27,13 @@ export default function ForgotPasswordPage() {
     try {
       await axiosClient.post('/auth/forgot-password', data);
       setSuccess(true);
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Request failed. Try again.');
+    } catch (err) {
+      logClientError('Password reset request failed', err);
+      setError(getErrorMessage(
+        err,
+        "We couldn't send your reset link right now. Please check your connection and try again.",
+        true,
+      ));
     } finally {
       setLoading(false);
     }

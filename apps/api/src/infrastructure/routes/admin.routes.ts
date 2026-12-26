@@ -1,6 +1,7 @@
 import { Router, Response } from 'express';
 import { requireAdmin, AuthenticatedRequest } from '../middleware/auth.middleware';
 import { prisma } from '../database/prisma';
+import { handleRouteError } from '../middleware/error.middleware';
 
 const router = Router();
 
@@ -20,8 +21,8 @@ router.get('/users', requireAdmin, async (req: AuthenticatedRequest, res: Respon
       },
     });
     res.json(users);
-  } catch (error: any) {
-    res.status(500).json({ message: error.message || 'Internal Server Error' });
+  } catch (error) {
+    return handleRouteError(req, res, error);
   }
 });
 
@@ -39,8 +40,8 @@ router.get('/stats', requireAdmin, async (req: AuthenticatedRequest, res: Respon
       views: viewCount,
       likes: likeCount,
     });
-  } catch (error: any) {
-    res.status(500).json({ message: error.message || 'Internal Server Error' });
+  } catch (error) {
+    return handleRouteError(req, res, error);
   }
 });
 

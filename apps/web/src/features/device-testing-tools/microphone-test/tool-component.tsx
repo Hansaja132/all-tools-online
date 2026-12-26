@@ -1,8 +1,10 @@
 'use client';
+import { logger } from '@tools-website/utils';
 
 import * as React from 'react';
 import { Button } from '@tools-website/ui';
 import { Mic, MicOff, Square, Play, RotateCcw, Volume2, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { logClientError } from '../../../lib/errors/messages';
 
 interface AudioDevice {
   deviceId: string;
@@ -64,7 +66,7 @@ export const MicrophoneTest: React.FC = () => {
       streamRef.current = null;
     }
     if (audioCtxRef.current) {
-      audioCtxRef.current.close().catch(() => {});
+      audioCtxRef.current.close().catch((err) => logger.debug('Audio context cleanup failed', err));
       audioCtxRef.current = null;
     }
     analyserRef.current = null;
@@ -165,8 +167,8 @@ export const MicrophoneTest: React.FC = () => {
       await loadDevices();
       drawVisualizer();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Unable to access microphone.';
-      setError(`Microphone access failed: ${message}. Please allow microphone permissions in your browser.`);
+      logClientError('Microphone access failed', err);
+      setError("We couldn't access your microphone. Please allow microphone access in your browser and try again.");
     }
   };
 

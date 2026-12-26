@@ -1,5 +1,9 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+import { logClientError } from '../../../lib/errors/messages';
+import { logger } from '@tools-website/utils';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button, Input } from '@tools-website/ui';
@@ -56,7 +60,7 @@ export const SignPdfTool: React.FC = () => {
       setTotalPages(count);
       setTargetPage(count); // Default to last page for signatures
     } catch (e) {
-      console.error(e);
+      logClientError('Signature tool error', e);
     }
   };
 
@@ -117,7 +121,7 @@ export const SignPdfTool: React.FC = () => {
       });
       await handleFilesSelected([sampleFile]);
     } catch (err: any) {
-      console.error('Failed to create sample PDF:', err);
+      logClientError('Failed to create sample PDF', err);
     }
   };
 
@@ -142,7 +146,9 @@ export const SignPdfTool: React.FC = () => {
     if (!canvas) return;
     try {
       canvas.setPointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      logger.debug('Pointer capture unavailable');
+    }
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -187,7 +193,9 @@ export const SignPdfTool: React.FC = () => {
     lastPointRef.current = null;
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      logger.debug('Pointer capture release unavailable');
+    }
   };
 
   const clearCanvas = () => {
@@ -378,8 +386,7 @@ export const SignPdfTool: React.FC = () => {
 
       setPdfBytes(savedBytes);
     } catch (err: any) {
-      console.error('Signature embedding error:', err);
-      setError(err?.message || 'Failed to apply signature to PDF.');
+      setError(reportPdfError('Signature embedding error', err, 'Failed to apply signature to PDF.'));
     } finally {
       setLoading(false);
     }
@@ -836,7 +843,9 @@ export const SignPdfTool: React.FC = () => {
                 if (signMode === 'draw' && trimmedCanvas && hasDrawn) {
                   try {
                     ctx.drawImage(trimmedCanvas, posX, posY, baseW, baseH);
-                  } catch (e) {}
+                  } catch (e) {
+                    logger.debug('Could not draw signature preview', e);
+                  }
                 } else if (signMode === 'type' && typedName.trim()) {
                   ctx.font = `italic bold ${Math.max(14, 22 * signatureScale)}px cursive`;
                   ctx.fillStyle = inkColor;

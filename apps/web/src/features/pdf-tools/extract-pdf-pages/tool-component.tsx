@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button, Input } from '@tools-website/ui';
@@ -46,8 +48,7 @@ export const ExtractPdfPagesTool: React.FC = () => {
       }
       setPages(items);
     } catch (err: any) {
-      console.error('Error loading PDF for page extraction:', err);
-      setError('Could not load PDF document.');
+      setError(reportPdfError('Error loading PDF for page extraction', err, 'Could not load PDF document.'));
       setFile(null);
     } finally {
       setLoading(false);
@@ -140,8 +141,7 @@ export const ExtractPdfPagesTool: React.FC = () => {
       setPdfBytes(resultBytes);
       setExtractedPageCount(copied.length);
     } catch (err: any) {
-      console.error('Extract error:', err);
-      setError(err?.message || 'Failed to extract selected pages.');
+      setError(reportPdfError('Extract error', err, 'Failed to extract selected pages.'));
     } finally {
       setLoading(false);
     }

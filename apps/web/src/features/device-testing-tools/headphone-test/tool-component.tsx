@@ -1,4 +1,5 @@
 'use client';
+import { logger } from '@tools-website/utils';
 
 import * as React from 'react';
 import { Button } from '@tools-website/ui';
@@ -35,7 +36,7 @@ export const HeadphoneTest: React.FC = () => {
       oscRef.current = null;
     }
     if (audioCtxRef.current) {
-      audioCtxRef.current.close().catch(() => {});
+      audioCtxRef.current.close().catch((err) => logger.debug('Audio context cleanup failed', err));
       audioCtxRef.current = null;
     }
     gainRef.current = null;

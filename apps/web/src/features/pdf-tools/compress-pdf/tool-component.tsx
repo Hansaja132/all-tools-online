@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -117,11 +119,7 @@ export const CompressPdfTool: React.FC = () => {
         setStats({ original: file.size, compressed: savedBytes.length });
       }
     } catch (err: any) {
-      console.error('Compression error:', err);
-      setError(
-        err?.message ||
-          'Failed to compress PDF. The document may be encrypted or contain unsupported elements.'
-      );
+      setError(reportPdfError('Compression error', err, 'Failed to compress PDF. The document may be encrypted or contain unsupported elements.'));
     } finally {
       setLoading(false);
     }
