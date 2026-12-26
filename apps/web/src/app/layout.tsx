@@ -76,7 +76,9 @@ export default function RootLayout({
                   } else {
                     root.classList.add(theme);
                   }
-                } catch (e) {}
+                } catch (e) {
+                  // Theme preference is unavailable (e.g. restricted storage); fall back to default styling.
+                }
               })();
             `,
           }}

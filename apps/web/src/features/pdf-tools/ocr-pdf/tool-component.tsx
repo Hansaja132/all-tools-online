@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { createWorker } from 'tesseract.js';
 import { Button } from '@tools-website/ui';
@@ -85,8 +87,7 @@ export const OcrPdfTool: React.FC = () => {
       setOcrResults(results);
       setProgress(100);
     } catch (err: any) {
-      console.error('OCR error:', err);
-      setError(err?.message || 'Failed to perform OCR on this PDF.');
+      setError(reportPdfError('OCR error', err, 'Failed to perform OCR on this PDF.'));
     } finally {
       if (worker) {
         await worker.terminate();

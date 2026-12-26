@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { Button, Input } from '@tools-website/ui';
@@ -74,8 +76,7 @@ export const PasswordProtectPdfTool: React.FC = () => {
 
       setPdfBytes(encryptedBytes);
     } catch (err: any) {
-      console.error('Password protection error:', err);
-      setError(err?.message || 'Failed to encrypt PDF document.');
+      setError(reportPdfError('Password protection error', err, 'Failed to encrypt PDF document.'));
     } finally {
       setLoading(false);
     }

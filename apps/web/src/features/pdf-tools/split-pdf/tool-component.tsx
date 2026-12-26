@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
@@ -54,8 +56,7 @@ export const SplitPdfTool: React.FC = () => {
       setPages(items);
       setCustomRange(`1-${count}`);
     } catch (err: any) {
-      console.error('Error reading PDF:', err);
-      setError('Could not load PDF. The document may be corrupted or protected.');
+      setError(reportPdfError('Error reading PDF', err, 'Could not load PDF. The document may be corrupted or protected.'));
       setFile(null);
     } finally {
       setLoading(false);
@@ -162,8 +163,7 @@ export const SplitPdfTool: React.FC = () => {
         setProgress(100);
       }
     } catch (err: any) {
-      console.error('Split error:', err);
-      setError(err?.message || 'Failed to split PDF document.');
+      setError(reportPdfError('Split error', err, 'Failed to split PDF document.'));
     } finally {
       setLoading(false);
     }

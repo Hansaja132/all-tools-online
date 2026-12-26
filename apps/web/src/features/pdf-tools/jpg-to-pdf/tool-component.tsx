@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -126,8 +128,7 @@ export const JpgToPdfTool: React.FC = () => {
 
       setPdfBytes(bytes);
     } catch (err: any) {
-      console.error('JPG to PDF conversion error:', err);
-      setError(err?.message || 'Failed to convert JPG images to PDF.');
+      setError(reportPdfError('JPG to PDF conversion error', err, 'Failed to convert JPG images to PDF.'));
     } finally {
       setLoading(false);
     }

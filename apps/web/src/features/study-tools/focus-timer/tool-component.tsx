@@ -1,7 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Button, Input } from '@tools-website/ui';
+import { Button, Input, useToast } from '@tools-website/ui';
+import { logClientError, getErrorMessage } from '../../../lib/errors/messages';
 import {
   Play,
   Pause,
@@ -291,11 +292,12 @@ const playSound = (soundType: string, volume: number = 0.8) => {
       osc.stop(ctx.currentTime + 0.04);
     }
   } catch (e) {
-    console.error('Audio playback error', e);
+    logClientError('Audio playback error', e);
   }
 };
 
 export const FocusTimer: React.FC = () => {
+  const { toast } = useToast();
   // Config durations (days, hours, minutes, seconds)
   const [durations, setDurations] = React.useState<Record<TimerMode, DurationUnits>>({
     pomodoro: { days: 0, hours: 0, minutes: 25, seconds: 0 },
@@ -398,9 +400,14 @@ export const FocusTimer: React.FC = () => {
       const savedTasks = localStorage.getItem('focustimer_tasks');
       if (savedTasks) setTasks(JSON.parse(savedTasks));
     } catch (e) {
-      console.error(e);
+      logClientError('Failed to restore saved focus timer settings', e);
+      toast(
+        'Settings Could Not Be Loaded',
+        "We couldn't read your saved preferences, so default settings were used.",
+        'warning',
+      );
     }
-  }, []);
+  }, [toast]);
 
   // Save changes to localStorage
   const saveWallpaper = (id: string) => {
@@ -594,10 +601,19 @@ export const FocusTimer: React.FC = () => {
   // Toggle fullscreen mode for the container
   const toggleFullscreen = () => {
     if (!containerRef.current) return;
+    const handleFullscreenError = (err: unknown) => {
+      logClientError('Fullscreen toggle failed', err);
+      toast(
+        'Fullscreen Unavailable',
+        getErrorMessage(err, "We couldn't switch fullscreen mode. Please try again."),
+        'warning',
+      );
+    };
+
     if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(console.error);
+      containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(handleFullscreenError);
     } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(console.error);
+      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(handleFullscreenError);
     }
   };
 

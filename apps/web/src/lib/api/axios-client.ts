@@ -86,7 +86,8 @@ axiosClient.interceptors.response.use(
         if (typeof window !== 'undefined') {
           localStorage.removeItem('access_token');
           localStorage.removeItem('refresh_token');
-          window.location.href = '/login';
+          window.dispatchEvent(new CustomEvent('auth:session-expired'));
+          window.location.href = '/login?expired=1';
         }
         return Promise.reject(refreshError);
       }

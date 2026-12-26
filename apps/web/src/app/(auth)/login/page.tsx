@@ -7,6 +7,7 @@ import { LoginSchema, LoginInput, AuthResponse } from '@tools-website/shared-typ
 import { Button, Input, Card } from '@tools-website/ui';
 import { useAuthStore } from '../../../lib/store/auth-store';
 import { axiosClient } from '../../../lib/api/axios-client';
+import { getErrorMessage, logClientError } from '../../../lib/errors/messages';
 
 export default function LoginPage() {
   const { setAuth } = useAuthStore();
@@ -29,8 +30,13 @@ export default function LoginPage() {
       const { user, accessToken, refreshToken } = response.data;
       setAuth(user, accessToken, refreshToken);
       window.location.href = '/profile';
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed. Please check credentials.');
+    } catch (err) {
+      logClientError('Login failed', err);
+      setError(getErrorMessage(
+        err,
+        "We couldn't sign you in right now. Please check your email and password and try again.",
+        true,
+      ));
     } finally {
       setLoading(false);
     }

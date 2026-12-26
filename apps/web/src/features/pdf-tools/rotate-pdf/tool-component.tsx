@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument, degrees } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -50,8 +52,7 @@ export const RotatePdfTool: React.FC = () => {
       }
       setPages(items);
     } catch (err: any) {
-      console.error('Error loading PDF for rotation:', err);
-      setError('Could not load PDF document.');
+      setError(reportPdfError('Error loading PDF for rotation', err, 'Could not load PDF document.'));
       setFile(null);
     } finally {
       setLoading(false);
@@ -106,8 +107,7 @@ export const RotatePdfTool: React.FC = () => {
 
       setPdfBytes(savedBytes);
     } catch (err: any) {
-      console.error('Rotate save error:', err);
-      setError(err?.message || 'Failed to apply page rotations.');
+      setError(reportPdfError('Rotate save error', err, 'Failed to apply page rotations.'));
     } finally {
       setLoading(false);
     }

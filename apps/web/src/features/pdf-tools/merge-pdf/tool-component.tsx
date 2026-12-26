@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -93,11 +95,7 @@ export const MergePdfTool: React.FC = () => {
         pages: totalPageCount,
       });
     } catch (err: any) {
-      console.error('Merge error:', err);
-      setError(
-        err?.message ||
-          'Failed to merge PDF files. One or more files may be corrupted or password-protected.'
-      );
+      setError(reportPdfError('Merge error', err, 'Failed to merge PDF files. One or more files may be corrupted or password-protected.'));
     } finally {
       setLoading(false);
     }

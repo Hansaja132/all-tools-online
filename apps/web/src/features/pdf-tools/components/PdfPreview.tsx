@@ -1,5 +1,9 @@
 'use client';
 
+import { logClientError, getErrorMessage } from '../../../lib/errors/messages';
+import { ErrorState } from '../../../components/error-state';
+import { logger } from '@tools-website/utils';
+
 import * as React from 'react';
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Loader2 } from 'lucide-react';
 import { Button } from '@tools-website/ui';
@@ -25,6 +29,8 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
   const [totalPages, setTotalPages] = React.useState(0);
   const [scale, setScale] = React.useState(1.0);
   const [loading, setLoading] = React.useState(false);
+  const [previewError, setPreviewError] = React.useState<string | null>(null);
+  const [retryCount, setRetryCount] = React.useState(0);
   const pdfDocRef = React.useRef<any>(null);
 
   // Load document
@@ -40,7 +46,10 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
       try {
         setLoading(true);
         const pdfjs = await getPdfJs();
-        if (!pdfjs) return;
+        if (!pdfjs) {
+          setPreviewError("We couldn't load the PDF preview engine. Please try again.");
+          return;
+        }
 
         const arrayBuffer = await pdfFile.arrayBuffer();
         const loadingTask = pdfjs.getDocument({ data: new Uint8Array(arrayBuffer) });
@@ -52,7 +61,10 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
           setCurrentPage(1);
         }
       } catch (err) {
-        console.error('Error loading PDF for preview:', err);
+        logClientError('Error loading PDF for preview', err);
+        if (!isCancelled) {
+          setPreviewError(getErrorMessage(err, "We couldn't load the page preview. Your document is still available."));
+        }
       } finally {
         if (!isCancelled) setLoading(false);
       }
@@ -63,7 +75,7 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
     return () => {
       isCancelled = true;
     };
-  }, [pdfFile]);
+  }, [pdfFile, retryCount]);
 
   // Render current page
   React.useEffect(() => {
@@ -91,7 +103,10 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
         }
       } catch (err: any) {
         if (err?.name !== 'RenderingCancelledException') {
-          console.error('Error rendering page preview:', err);
+          logClientError('Error rendering page preview', err);
+          if (pdfDocRef.current === pdf) {
+            setPreviewError(getErrorMessage(err, "We couldn't render this page preview. Please try another page."));
+          }
         }
       }
     }
@@ -101,7 +116,7 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
     return () => {
       if (renderTask) renderTask.cancel();
     };
-  }, [currentPage, scale, renderOverlay]);
+  }, [currentPage, scale, renderOverlay, retryCount]);
 
   const handlePrevPage = () => {
     if (currentPage > 1) {
@@ -127,7 +142,9 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
     if (!canvas) return;
     try {
       canvas.setPointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      logger.debug('Pointer capture unavailable');
+    }
     setIsPointerDragging(true);
     const rect = canvas.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
@@ -154,7 +171,9 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
       setIsPointerDragging(false);
       try {
         e.currentTarget.releasePointerCapture(e.pointerId);
-      } catch {}
+      } catch {
+        logger.debug('Pointer capture release unavailable');
+      }
     }
   };
 
@@ -216,6 +235,18 @@ export const PdfPreview: React.FC<PdfPreviewProps> = ({
           </Button>
         </div>
       </div>
+
+      {previewError && (
+        <ErrorState
+          className="mb-4 w-full"
+          title="Preview Unavailable"
+          message={previewError}
+          onRetry={() => {
+            setPreviewError(null);
+            setRetryCount((count) => count + 1);
+          }}
+        />
+      )}
 
       {/* Canvas Area */}
       <div className="relative max-h-[600px] max-w-full overflow-auto rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-950 p-2">

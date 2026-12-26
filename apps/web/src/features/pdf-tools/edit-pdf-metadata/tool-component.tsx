@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button, Input } from '@tools-website/ui';
@@ -68,8 +70,7 @@ export const EditPdfMetadataTool: React.FC = () => {
         producer: pdfDoc.getProducer() || '',
       });
     } catch (err: any) {
-      console.error('Error reading PDF metadata:', err);
-      setError('Could not extract PDF metadata. The document may be corrupted or protected.');
+      setError(reportPdfError('Error reading PDF metadata', err, 'Could not extract PDF metadata. The document may be corrupted or protected.'));
       setFile(null);
     } finally {
       setLoading(false);
@@ -113,8 +114,7 @@ export const EditPdfMetadataTool: React.FC = () => {
 
       setPdfBytes(savedBytes);
     } catch (err: any) {
-      console.error('Metadata update error:', err);
-      setError(err?.message || 'Failed to update PDF metadata.');
+      setError(reportPdfError('Metadata update error', err, 'Failed to update PDF metadata.'));
     } finally {
       setLoading(false);
     }

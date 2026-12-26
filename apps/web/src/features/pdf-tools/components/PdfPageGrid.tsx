@@ -1,5 +1,7 @@
 'use client';
 
+import { logClientError } from '../../../lib/errors/messages';
+
 import * as React from 'react';
 import { RotateCw, Check, ArrowLeft, ArrowRight, Trash2, Loader2 } from 'lucide-react';
 import { Button } from '@tools-website/ui';
@@ -90,7 +92,7 @@ export const PdfPageGrid: React.FC<PdfPageGridProps> = ({
           setThumbnails(newThumbs);
         }
       } catch (err) {
-        console.error('Error generating PDF thumbnails:', err);
+        logClientError('Error generating PDF thumbnails', err);
       } finally {
         if (!isCancelled) {
           setRendering(false);

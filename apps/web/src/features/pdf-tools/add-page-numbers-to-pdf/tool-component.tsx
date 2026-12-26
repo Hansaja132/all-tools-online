@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { Button, Input } from '@tools-website/ui';
@@ -92,8 +94,7 @@ export const AddPageNumbersTool: React.FC = () => {
 
       setPdfBytes(savedBytes);
     } catch (err: any) {
-      console.error('Pagination error:', err);
-      setError(err?.message || 'Failed to add page numbers to PDF.');
+      setError(reportPdfError('Pagination error', err, 'Failed to add page numbers to PDF.'));
     } finally {
       setLoading(false);
     }

@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -70,8 +72,7 @@ export const CropPdfTool: React.FC = () => {
 
       setPdfBytes(savedBytes);
     } catch (err: any) {
-      console.error('Crop error:', err);
-      setError(err?.message || 'Failed to crop PDF document.');
+      setError(reportPdfError('Crop error', err, 'Failed to crop PDF document.'));
     } finally {
       setLoading(false);
     }

@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
+import { logger } from '@tools-website/utils';
 
 export const runtime = 'edge';
 
@@ -139,9 +140,11 @@ export async function GET(req: NextRequest) {
         height: 630,
       }
     );
-  } catch (e: any) {
-    return new Response(`Failed to generate the image: ${e.message}`, {
+  } catch (error) {
+    logger.error('Failed to generate OG preview image', error);
+    return new Response('Something went wrong while generating the preview image. Please try again later.', {
       status: 500,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     });
   }
 }

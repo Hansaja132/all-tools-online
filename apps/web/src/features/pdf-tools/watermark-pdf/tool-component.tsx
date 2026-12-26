@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument, StandardFonts, rgb, degrees } from 'pdf-lib';
 import { Button, Input } from '@tools-website/ui';
@@ -106,8 +108,7 @@ export const WatermarkPdfTool: React.FC = () => {
 
       setPdfBytes(savedBytes);
     } catch (err: any) {
-      console.error('Watermark error:', err);
-      setError(err?.message || 'Failed to apply watermark to PDF.');
+      setError(reportPdfError('Watermark error', err, 'Failed to apply watermark to PDF.'));
     } finally {
       setLoading(false);
     }

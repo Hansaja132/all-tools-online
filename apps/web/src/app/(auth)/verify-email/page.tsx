@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Card, Button, LoadingSpinner } from '@tools-website/ui';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { axiosClient } from '../../../lib/api/axios-client';
+import { getErrorMessage, logClientError } from '../../../lib/errors/messages';
 
 function VerifyEmailContent() {
   const searchParams = useSearchParams();
@@ -23,9 +24,14 @@ function VerifyEmailContent() {
       try {
         await axiosClient.post('/auth/verify-email', { token });
         setStatus('success');
-      } catch (err: any) {
+      } catch (err) {
+        logClientError('Email verification failed', err);
         setStatus('error');
-        setMessage(err.response?.data?.message || 'Verification token is invalid or expired.');
+        setMessage(getErrorMessage(
+          err,
+          "We couldn't verify your email right now. Please try again later.",
+          true,
+        ));
       }
     };
     verify();

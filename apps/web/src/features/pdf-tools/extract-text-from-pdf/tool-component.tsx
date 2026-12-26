@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { Button } from '@tools-website/ui';
 import { FileText, Copy, Check, Download, RotateCcw } from 'lucide-react';
@@ -63,8 +65,7 @@ export const ExtractTextFromPdfTool: React.FC = () => {
       setExtractedPages(results);
       setProgress(100);
     } catch (err: any) {
-      console.error('Text extraction error:', err);
-      setError('Could not extract text. The document may be scanned or encrypted.');
+      setError(reportPdfError('Text extraction error', err, 'Could not extract text. The document may be scanned or encrypted.'));
       setFile(null);
     } finally {
       setLoading(false);

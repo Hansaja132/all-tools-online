@@ -27,8 +27,7 @@ export class EmailService {
 
     try {
       if (process.env.NODE_ENV === 'development' && (!process.env.SMTP_USER || !process.env.SMTP_PASS)) {
-        logger.info(`[Email Service Mock] Verification Token for ${email}: ${token}`);
-        logger.info(`[Email Service Mock] Link: ${verificationUrl}`);
+        logger.info('[Email Service Mock] Verification email skipped (SMTP not configured)');
         return;
       }
       await this.transporter.sendMail(mailOptions);
@@ -54,8 +53,7 @@ export class EmailService {
 
     try {
       if (process.env.NODE_ENV === 'development' && (!process.env.SMTP_USER || !process.env.SMTP_PASS)) {
-        logger.info(`[Email Service Mock] Password Reset Token for ${email}: ${token}`);
-        logger.info(`[Email Service Mock] Link: ${resetUrl}`);
+        logger.info('[Email Service Mock] Password reset email skipped (SMTP not configured)');
         return;
       }
       await this.transporter.sendMail(mailOptions);

@@ -1,5 +1,7 @@
 'use client';
 
+import { reportPdfError } from '../utils/error-handling';
+
 import * as React from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Button } from '@tools-website/ui';
@@ -97,8 +99,7 @@ export const GrayscalePdfTool: React.FC = () => {
       setPdfBytes(savedBytes);
       setStats({ original: file.size, converted: savedBytes.length });
     } catch (err: any) {
-      console.error('Grayscale error:', err);
-      setError(err?.message || 'Failed to convert PDF to grayscale.');
+      setError(reportPdfError('Grayscale error', err, 'Failed to convert PDF to grayscale.'));
     } finally {
       setLoading(false);
     }
