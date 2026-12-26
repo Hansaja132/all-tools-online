@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
           '/color-tools/',
           '/image-tools/',
           '/pdf-tools/',
+          '/device-testing-tools/',
           '/api/og',
         ],
         disallow: [

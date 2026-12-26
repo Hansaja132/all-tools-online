@@ -1,4 +1,5 @@
 import { pdfToolSeo } from './pdf-tool-seo';
+import { deviceTestingToolSeo } from './device-testing-tool-seo';
 
 export interface ToolFeature {
   title: string;
@@ -1692,6 +1693,7 @@ export const toolSeo: Record<string, ToolSeoData> = {
     applicationCategory: 'MultimediaApplication',
   },
   ...pdfToolSeo,
+  ...deviceTestingToolSeo,
 };
 
 export function getToolSeo(categorySlug: string, toolSlug: string): ToolSeoData | undefined {

@@ -20,6 +20,7 @@ import {
   Search,
   ChevronDown,
   ChevronUp,
+  Monitor,
 } from 'lucide-react';
 import { useFavoritesStore } from '../../lib/store/favorites-store';
 import { AdsterraResponsiveBanner } from '../../components/ads';
@@ -55,6 +56,8 @@ export function CategoryView({ category, categoryTools, breadcrumbJsonLd }: Cate
         return <GraduationCap className="h-6 w-6 text-teal-400" />;
       case 'pdf-tools':
         return <FileText className="h-6 w-6 text-rose-500" />;
+      case 'device-testing-tools':
+        return <Monitor className="h-6 w-6 text-cyan-500" />;
       default:
         return <Code2 className="h-6 w-6 text-zinc-500" />;
     }

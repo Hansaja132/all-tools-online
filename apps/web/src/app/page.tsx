@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Search, Code2, Image, FileText, Palette, Star, ArrowRight, Heart, Coins, GraduationCap } from 'lucide-react';
+import { Search, Code2, Image, FileText, Palette, Star, ArrowRight, Heart, Coins, GraduationCap, Monitor } from 'lucide-react';
 import { siteConfig } from '@tools-website/config';
 import { Card, Button, SearchInput } from '@tools-website/ui';
 import { useSearchStore } from '../lib/store/search-store';
@@ -55,6 +55,8 @@ export default function HomePage() {
         return <GraduationCap className="h-6 w-6 text-teal-400" />;
       case 'pdf-tools':
         return <FileText className="h-6 w-6 text-rose-500" />;
+      case 'device-testing-tools':
+        return <Monitor className="h-6 w-6 text-cyan-500" />;
       default:
         return <Code2 className="h-6 w-6 text-zinc-500" />;
     }
